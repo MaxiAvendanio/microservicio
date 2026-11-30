@@ -1,0 +1,72 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: ms-auth
+              uri: lb://ms-auth
+              predicates:
+                - Path=/auth/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: ms-auth
+                    fallbackUri: forward:/fallback/ms-auth
+            - id: ms-duenio
+              uri: lb://ms-duenio
+              predicates:
+                - Path=/api/duenio/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: ms-duenio
+                    fallbackUri: forward:/fallback/ms-duenio
+            - id: ms-mascota
+              uri: lb://ms-mascota
+              predicates:
+                - Path=/api/mascotas/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: ms-mascota
+                    fallbackUri: forward:/fallback/ms-mascota
+            - id: ms-veterinario
+              uri: lb://ms-veterinario
+              predicates:
+                - Path=/api/veterinarios/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: ms-veterinario
+                    fallbackUri: forward:/fallback/ms-veterinario
+            - id: ms-turno
+              uri: lb://ms-turno
+              predicates:
+                - Path=/api/turnos/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: ms-turno
+                    fallbackUri: forward:/fallback/ms-turno
+
+# Configuracion de los circuit breakers del Gateway
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 5s

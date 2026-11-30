@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mascotas · Patitas Felices</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
+</head>
+<body>
+<div id="navbar"></div>
+
+<main class="container py-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h1 class="h3 mb-0"><i class="bi bi-heart me-2"></i>Mascotas</h1>
+        <button class="btn btn-pf" id="btnNuevo"><i class="bi bi-plus-lg me-1"></i>Nueva mascota</button>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body border-bottom">
+            <div class="row g-2">
+                <div class="col-md-7">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control" id="buscador" placeholder="Buscar por nombre, especie o raza">
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <select class="form-select" id="filtroDuenio">
+                        <option value="">Todos los dueños</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                <tr><th>#</th><th>Nombre</th><th>Especie</th><th>Raza</th><th>Nacimiento</th><th>Dueño</th><th class="text-end">Acciones</th></tr>
+                </thead>
+                <tbody id="tabla"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="form" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitulo">Nueva mascota</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger d-none" id="errorForm"></div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="nombre">Nombre</label>
+                        <input class="form-control" id="nombre" name="nombre" required>
+                        <div class="invalid-feedback">El nombre es obligatorio.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="especie">Especie</label>
+                        <input class="form-control" id="especie" name="especie" list="especies" required>
+                        <datalist id="especies">
+                            <option value="Perro">
+                            <option value="Gato">
+                            <option value="Ave">
+                            <option value="Conejo">
+                            <option value="Otro">
+                        </datalist>
+                        <div class="invalid-feedback">La especie es obligatoria.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="raza">Raza <span class="text-muted small">(opcional)</span></label>
+                        <input class="form-control" id="raza" name="raza">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="fechaNacimiento">Fecha de nacimiento</label>
+                        <input class="form-control" id="fechaNacimiento" name="fechaNacimiento" type="date">
+                        <div class="invalid-feedback">No puede ser una fecha futura.</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="idDuenio">Dueño</label>
+                        <select class="form-select" id="idDuenio" name="idDuenio" data-tipo="numero" required>
+                            <option value="">Seleccioná un dueño...</option>
+                        </select>
+                        <div class="invalid-feedback">Tenés que elegir el dueño.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-pf" id="btnGuardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    renderLayout('mascotas');
+
+    const form = document.getElementById('form');
+    const modal = new bootstrap.Modal(document.getElementById('modalForm'));
+    let mascotas = [];
+    let duenios = [];
+    let idEditando = null;
+
+    document.getElementById('fechaNacimiento').max = hoyISO();
+
+    const nombreDuenio = id => {
+        const d = duenios.find(x => x.id === id);
+        return d ? `${d.nombre} ${d.apellido}` : `#${id}`;
+    };
+
+    async function cargarDuenios() {
+        try {
+            duenios = await api(API.duenios);
+        } catch (e) {
+            duenios = [];
+            avisar('No se pudo cargar la lista de dueños: ' + e.message, 'danger');
+        }
+        const opciones = duenios.map(d => `<option value="${d.id}">${escapar(d.nombre)} ${escapar(d.apellido)} (${escapar(d.cedula)})</option>`).join('');
+        document.getElementById('filtroDuenio').innerHTML = '<option value="">Todos los dueños</option>' + opciones;
+        document.getElementById('idDuenio').innerHTML = '<option value="">Seleccioná un dueño...</option>' + opciones;
+
+        // Si venimos desde duenios.html?duenio=ID, filtramos por ese dueño
+        const desdeUrl = new URLSearchParams(location.search).get('duenio');
+        if (desdeUrl) document.getElementById('filtroDuenio').value = desdeUrl;
+    }
+
+    async function cargar() {
+        document.getElementById('tabla').innerHTML = filaCargando(7);
+        const idDuenio = document.getElementById('filtroDuenio').value;
+        try {
+            // Con dueño seleccionado usamos el endpoint del backend que filtra por dueño
+            mascotas = idDuenio ? await api(`${API.mascotas}/duenio/${idDuenio}`) : await api(API.mascotas);
+            dibujar();
+        } catch (e) {
+            document.getElementById('tabla').innerHTML = filaMensaje(7, e.message, 'danger');
+        }
+    }
+
+    function dibujar() {
+        const texto = document.getElementById('buscador').value.trim().toLowerCase();
+        const filtradas = mascotas.filter(m =>
+            [m.nombre, m.especie, m.raza].some(v => (v || '').toLowerCase().includes(texto)));
+
+        if (filtradas.length === 0) {
+            document.getElementById('tabla').innerHTML = filaMensaje(7, mascotas.length ? 'Sin resultados.' : 'No hay mascotas para mostrar.');
+            return;
+        }
+        document.getElementById('tabla').innerHTML = filtradas.map(m => `
+            <tr>
+                <td class="text-muted">${m.id}</td>
+                <td class="fw-semibold">${escapar(m.nombre)}</td>
+                <td>${escapar(m.especie)}</td>
+                <td>${escapar(m.raza) || '<span class="text-muted">-</span>'}</td>
+                <td>${formatearFecha(m.fechaNacimiento)}</td>
+                <td>${escapar(nombreDuenio(m.idDuenio))}</td>
+                <td class="acciones text-end">
+                    <a class="btn btn-sm btn-outline-secondary" href="turnos.html?mascota=${m.id}" title="Historial de turnos"><i class="bi bi-clock-history"></i></a>
+                    <button class="btn btn-sm btn-outline-primary" onclick="editar(${m.id})" title="Editar"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="eliminar(${m.id})" title="Eliminar"><i class="bi bi-trash"></i></button>
+                </td>
+            </tr>`).join('');
+    }
+
+    function abrirNuevo() {
+        idEditando = null;
+        resetearFormulario(form);
+        mostrarErrorForm('errorForm', null);
+        // Si hay un dueño filtrado, lo dejamos preseleccionado
+        document.getElementById('idDuenio').value = document.getElementById('filtroDuenio').value;
+        document.getElementById('modalTitulo').textContent = 'Nueva mascota';
+        modal.show();
+    }
+
+    function editar(id) {
+        const m = mascotas.find(x => x.id === id);
+        idEditando = id;
+        resetearFormulario(form);
+        mostrarErrorForm('errorForm', null);
+        cargarFormulario(form, m);
+        document.getElementById('modalTitulo').textContent = `Editar mascota #${id}`;
+        modal.show();
+    }
+
+    async function eliminar(id) {
+        const m = mascotas.find(x => x.id === id);
+        if (!await confirmar(`¿Eliminar a ${m.nombre}?`)) return;
+        try {
+            await api(`${API.mascotas}/${id}`, { method: 'DELETE' });
+            avisar('Mascota eliminada.');
+            cargar();
+        } catch (e) {
+            avisar(e.message, 'danger');
+        }
+    }
+
+    form.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        if (!validarFormulario(form)) return;
+        const datos = leerFormulario(form);
+        const boton = document.getElementById('btnGuardar');
+        boton.disabled = true;
+        try {
+            if (idEditando) {
+                await api(`${API.mascotas}/${idEditando}`, { method: 'PUT', body: datos });
+                avisar('Mascota actualizada.');
+            } else {
+                await api(API.mascotas, { method: 'POST', body: datos });
+                avisar('Mascota registrada.');
+            }
+            modal.hide();
+            cargar();
+        } catch (e) {
+            mostrarErrorForm('errorForm', e.message);
+        } finally {
+            boton.disabled = false;
+        }
+    });
+
+    document.getElementById('btnNuevo').addEventListener('click', abrirNuevo);
+    document.getElementById('buscador').addEventListener('input', dibujar);
+    document.getElementById('filtroDuenio').addEventListener('change', cargar);
+
+    cargarDuenios().then(cargar);
+</script>
+</body>
+</html>
