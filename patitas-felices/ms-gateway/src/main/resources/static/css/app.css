@@ -1,0 +1,42 @@
+/* Estilos propios de Patitas Felices (sobre Bootstrap 5.3) */
+:root {
+    --pf-primario: #2f7d6d;
+    --pf-primario-oscuro: #22594e;
+    --pf-fondo: #f4f7f6;
+}
+
+body {
+    background-color: var(--pf-fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.navbar-pf { background-color: var(--pf-primario); }
+.navbar-pf .navbar-brand { font-weight: 700; letter-spacing: .3px; }
+.navbar-pf .nav-link.active { font-weight: 600; border-bottom: 2px solid #fff; }
+
+.btn-pf {
+    --bs-btn-bg: var(--pf-primario);
+    --bs-btn-border-color: var(--pf-primario);
+    --bs-btn-hover-bg: var(--pf-primario-oscuro);
+    --bs-btn-hover-border-color: var(--pf-primario-oscuro);
+    --bs-btn-active-bg: var(--pf-primario-oscuro);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.card-stat { border: 0; border-left: 4px solid var(--pf-primario); }
+.card-stat .display-6 { font-weight: 700; color: var(--pf-primario-oscuro); }
+
+.table td, .table th { vertical-align: middle; }
+.acciones { white-space: nowrap; width: 1%; }
+
+.estado-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; }
+
+footer { font-size: .85rem; }
+
+.nav-pills .nav-link { color: var(--pf-primario-oscuro); }
+.nav-pills .nav-link.active { background-color: var(--pf-primario); color: #fff; }
