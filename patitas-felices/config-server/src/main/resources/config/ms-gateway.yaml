@@ -70,3 +70,7 @@ resilience4j:
     configs:
       default:
         timeout-duration: 5s
+
+# Clave para validar los tokens JWT. Tiene que ser la MISMA que usa ms-auth para firmarlos.
+jwt:
+  secret: ${JWT_SECRET:patitas-felices-clave-secreta-jwt-256-bits-minimo-cambiar}

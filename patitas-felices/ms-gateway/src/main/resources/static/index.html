@@ -21,7 +21,7 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg" data-roles="ADMIN">
             <a href="duenios.html" class="text-decoration-none">
                 <div class="card card-stat shadow-sm h-100"><div class="card-body">
                     <div class="text-muted small"><i class="bi bi-people me-1"></i>Dueños</div>
@@ -29,7 +29,7 @@
                 </div></div>
             </a>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg">
             <a href="mascotas.html" class="text-decoration-none">
                 <div class="card card-stat shadow-sm h-100"><div class="card-body">
                     <div class="text-muted small"><i class="bi bi-heart me-1"></i>Mascotas</div>
@@ -37,7 +37,7 @@
                 </div></div>
             </a>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg" data-roles="ADMIN">
             <a href="veterinarios.html" class="text-decoration-none">
                 <div class="card card-stat shadow-sm h-100"><div class="card-body">
                     <div class="text-muted small"><i class="bi bi-person-badge me-1"></i>Veterinarios</div>
@@ -45,7 +45,7 @@
                 </div></div>
             </a>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg">
             <a href="turnos.html" class="text-decoration-none">
                 <div class="card card-stat shadow-sm h-100"><div class="card-body">
                     <div class="text-muted small"><i class="bi bi-calendar-check me-1"></i>Turnos pendientes</div>
@@ -56,7 +56,7 @@
     </div>
 
     <div class="row g-3">
-        <div class="col-lg-8">
+        <div class="col-lg" data-roles="ADMIN VETERINARIO">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-white fw-semibold"><i class="bi bi-calendar-day me-1"></i>Turnos de hoy</div>
                 <div class="table-responsive">
@@ -69,7 +69,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4">
+        <div class="col-lg-4" data-roles="ADMIN">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-white fw-semibold"><i class="bi bi-hdd-network me-1"></i>Estado de los servicios</div>
                 <ul class="list-group list-group-flush" id="listaServicios"></ul>
@@ -86,26 +86,34 @@
 <script>
     renderLayout('inicio');
 
+    // Los elementos que el rol no ve ya se sacaron de la pagina (data-roles en el HTML),
+    // asi que cada paso de abajo se fija si su elemento existe antes de usarlo
+    const $ = id => document.getElementById(id);
     const servicios = [
-        { nombre: 'ms-duenio', url: API.duenios, contador: 'cantDuenios' },
-        { nombre: 'ms-mascota', url: API.mascotas, contador: 'cantMascotas' },
-        { nombre: 'ms-veterinario', url: API.veterinarios, contador: 'cantVeterinarios' },
-        { nombre: 'ms-turno', url: API.turnos, contador: null }
+        { nombre: 'ms-duenio', url: API.duenios, contador: 'cantDuenios', seccion: 'duenios' },
+        { nombre: 'ms-mascota', url: API.mascotas, contador: 'cantMascotas', seccion: 'mascotas' },
+        { nombre: 'ms-veterinario', url: API.veterinarios, contador: 'cantVeterinarios', seccion: 'veterinarios' },
+        { nombre: 'ms-turno', url: API.turnos, contador: null, seccion: 'turnos' }
     ];
 
     async function cargarInicio() {
-        document.getElementById('tablaHoy').innerHTML = filaCargando(5);
+        const tabla = $('tablaHoy');
+        if (tabla) tabla.innerHTML = filaCargando(5);
 
-        // Pedimos todo en paralelo; si un servicio esta caido, el resto igual se muestra
-        const resultados = await Promise.allSettled(servicios.map(s => api(s.url)));
-        const lista = document.getElementById('listaServicios');
-        lista.innerHTML = '';
+        // Pedimos solo lo que el rol puede ver, en paralelo; si un servicio esta caido, el resto igual se muestra.
+        // Para un rol que no ve una seccion, su pedido queda "rechazado" y no se llama a la API.
+        // (La agenda de hoy muestra el nombre del veterinario, asi que si la tabla esta, los pedimos igual)
+        const hayQuePedir = s => puedeVer(s.seccion) || (tabla && s.seccion === 'veterinarios');
+        const resultados = await Promise.allSettled(servicios.map(s =>
+            hayQuePedir(s) ? api(s.url) : Promise.reject(new Error('sin permiso'))));
+        const lista = $('listaServicios');   // solo existe para ADMIN
+        if (lista) lista.innerHTML = '';
 
         resultados.forEach((r, i) => {
             const s = servicios[i];
             const ok = r.status === 'fulfilled';
-            if (s.contador) document.getElementById(s.contador).textContent = ok ? r.value.length : '?';
-            lista.insertAdjacentHTML('beforeend', `
+            if (s.contador && $(s.contador)) $(s.contador).textContent = ok ? r.value.length : '?';
+            if (lista) lista.insertAdjacentHTML('beforeend', `
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-server me-2 text-muted"></i>${s.nombre}</span>
                     <span class="badge ${ok ? 'text-bg-success' : 'text-bg-danger'}">${ok ? 'UP' : 'NO DISPONIBLE'}</span>
@@ -117,13 +125,14 @@
         const vets = rVets.status === 'fulfilled' ? rVets.value : [];
 
         if (rTurnos.status !== 'fulfilled') {
-            document.getElementById('cantPendientes').textContent = '?';
-            document.getElementById('tablaHoy').innerHTML = filaMensaje(5, 'No se pudieron cargar los turnos.', 'danger');
+            $('cantPendientes').textContent = '?';
+            if (tabla) tabla.innerHTML = filaMensaje(5, 'No se pudieron cargar los turnos.', 'danger');
             return;
         }
 
         const turnos = rTurnos.value;
-        document.getElementById('cantPendientes').textContent = turnos.filter(t => t.estado === 'PENDIENTE').length;
+        $('cantPendientes').textContent = turnos.filter(t => t.estado === 'PENDIENTE').length;
+        if (!tabla) return;   // el CLIENTE no ve la agenda del dia de toda la clinica
 
         const hoy = hoyISO();
         const deHoy = turnos
@@ -131,14 +140,14 @@
             .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
         if (deHoy.length === 0) {
-            document.getElementById('tablaHoy').innerHTML = filaMensaje(5, 'No hay turnos para hoy.');
+            tabla.innerHTML = filaMensaje(5, 'No hay turnos para hoy.');
             return;
         }
 
         const nombreMascota = id => (mascotas.find(m => m.id === id) || {}).nombre || `#${id}`;
         const nombreVet = id => { const v = vets.find(x => x.id === id); return v ? `${v.nombre} ${v.apellido}` : `#${id}`; };
 
-        document.getElementById('tablaHoy').innerHTML = deHoy.map(t => `
+        tabla.innerHTML = deHoy.map(t => `
             <tr>
                 <td class="fw-semibold">${t.fecha.substring(11, 16)}</td>
                 <td>${escapar(nombreMascota(t.idMascota))}</td>

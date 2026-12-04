@@ -5,94 +5,44 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2dfd204b-1f29-4747-8c47-0ed652d5b809" name="Changes" comment="Proyecto microservicios patitas felices con arquitctura hexagonal">
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/application.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-auth.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-duenio.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-gateway.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-mascota.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-turno.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-veterinario.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/MsDuenioApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/java/com/patitas/fallback/FallbackController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/java/com/patitas/filters/LoggingFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/duenio.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/MsMascotaApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/MsTurnoApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/MascotaFeignAdapter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/MascotaFeignClient.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/MascotaResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/VeterinarioFeignAdapter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/VeterinarioFeignClient.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/feign/VeterinarioResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/out/persistance/TurnoRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/ServicioNoDisponibleException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-turno/src/main/resources/banner.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/MsVeterinarioApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-auth.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/startup/AdminInicialRunner.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/AuthController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/ErrorResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/dto/AuthResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/dto/LoginRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/in/web/dto/RegisterRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/adapter/out/persitance/UsuarioRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/application/AuthServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/application/JwtService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/exception/CredencialesInvalidasException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/exception/EmailExistenteException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/exception/UsuarioExistenteException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/exception/UsuarioNoAutorizadoException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/model/Rol.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/model/Usuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/port/in/AuthService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/ms_auth/domain/port/out/UsuarioRepositoryPort.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/java/com/patitas/filters/AuthenticationFilter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/java/com/patitas/security/JwtService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/DuenioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/DuenioController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/ErrorResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/ErrorResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/GlobalException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/GlobalException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/dto/DuenioMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/dto/DuenioMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/dto/DuenioRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/dto/DuenioRequestDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/adapter/in/web/dto/DuenioResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/adapter/in/web/dto/DuenioResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/application/DuenioServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/application/DuenioServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/exception/DuenioNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/exception/DuenioNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/exception/DuplicatedCedulaException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/exception/DuplicatedCedulaException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/exception/DuplicatedEmailException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/exception/DuplicatedEmailException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/exception/DuplicatedResourceException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/exception/DuplicatedResourceException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/model/Duenio.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/model/Duenio.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/port/in/DuenioService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/port/in/DuenioService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/java/domain/port/out/DuenioRepositoryPort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/java/com/patitas/domain/port/out/DuenioRepositoryPort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-duenio/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-duenio/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/adapter/in/web/ErrorResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/adapter/in/web/ErrorResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/adapter/in/web/MascotaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/adapter/in/web/MascotaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/adapter/in/web/dto/MascotaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/adapter/in/web/dto/MascotaMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/adapter/in/web/dto/MascotaRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/adapter/in/web/dto/MascotaRequestDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/adapter/in/web/dto/MascotaResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/adapter/in/web/dto/MascotaResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/application/MascotaServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/application/MascotaServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/domain/exception/MascotaNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/domain/exception/MascotaNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/domain/model/Mascota.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/domain/model/Mascota.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/domain/port/in/MascotaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/domain/port/in/MascotaService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/java/domain/port/out/MascotaRepositoryPort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/java/com/patitas/domain/port/out/MascotaRepositoryPort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-mascota/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-mascota/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/adapter/in/web/ErrorResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/in/web/ErrorResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/adapter/in/web/TurnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/in/web/TurnoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/adapter/in/web/dto/TurnoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/in/web/dto/TurnoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/adapter/in/web/dto/TurnoRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/in/web/dto/TurnoRequestDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/adapter/in/web/dto/TurnoResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/adapter/in/web/dto/TurnoResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/application/TurnoServiceImp.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/application/TurnoServiceImp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/DuenioNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/DuenioNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/MascotaNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/MascotaNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/TurnoMascotaNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/TurnoMascotaNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/TurnoNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/TurnoNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/TurnoVeterinarioNotAvailableException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/TurnoVeterinarioNotAvailableException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/TurnoVeterinarioNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/TurnoVeterinarioNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/exception/VeterinarioNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/exception/VeterinarioNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/model/EstadoTurno.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/model/EstadoTurno.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/model/Turno.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/model/Turno.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/port/in/TurnoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/port/in/TurnoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/port/out/MascotaServicePort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/port/out/MascotaServicePort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/port/out/TurnoRepositoryPort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/port/out/TurnoRepositoryPort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/java/domain/port/out/VeterinarioServicePort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/java/com/patitas/domain/port/out/VeterinarioServicePort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-turno/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-turno/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/adapter/in/web/ErrorResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/adapter/in/web/ErrorResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/adapter/in/web/VeterinarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/adapter/in/web/VeterinarioController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/adapter/in/web/dto/VeterinarioMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/adapter/in/web/dto/VeterinarioMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/adapter/in/web/dto/VeterinarioRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/adapter/in/web/dto/VeterinarioRequestDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/adapter/in/web/dto/VeterinarioResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/adapter/in/web/dto/VeterinarioResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/application/VeterinarioServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/application/VeterinarioServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/domain/exception/EspecialidadNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/domain/exception/EspecialidadNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/domain/exception/VeterinarioNotFoundException.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/domain/exception/VeterinarioNotFoundException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/domain/model/Veterinario.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/domain/model/Veterinario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/domain/port/in/VeterinarioService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/domain/port/in/VeterinarioService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/java/domain/port/out/VeterinarioRepositoryPort.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/java/com/patitas/domain/port/out/VeterinarioRepositoryPort.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-veterinario/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-veterinario/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-auth.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-gateway.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/config-server/src/main/resources/config/ms-gateway.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/.gitattributes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/mvnw.cmd" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/mvnw.cmd" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/src/main/java/com/patitas/MsAuthApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-auth/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-auth/src/test/java/com/patitas/MsAuthApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-gateway/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/ms-gateway/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/ms-gateway/src/main/resources/static/js/app.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,6 +55,7 @@
         <option value="package-info" />
         <option value="Interface" />
         <option value="Exception" />
+        <option value="Enum" />
         <option value="Class" />
       </list>
     </option>
@@ -112,18 +63,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "MaxiAvendanio"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;MaxiAvendanio&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/MaxiAvendanio/microservicio.git",
-    "accountId": "2df66737-fa5a-4425-8e03-c932d6601d4c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/MaxiAvendanio/microservicio.git&quot;,
+    &quot;accountId&quot;: &quot;2df66737-fa5a-4425-8e03-c932d6601d4c&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -136,6 +87,7 @@
     "Maven.patitas-felices [validate].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.ConfigServerApplication.executor": "Run",
     "Spring Boot.EurekaServerApplication.executor": "Run",
@@ -156,35 +108,25 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\vetSystem_MicroServicios\microservicio\patitas-felices\config-server\src\main\resources\config" />
     </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\vetSystem_MicroServicios\microservicio\patitas-felices\ms-gateway\src\main\resources\static" />
+    </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.patitas.ms_auth.domain.exception" />
       <recent name="domain.exception" />
       <recent name="domain.model" />
       <recent name="domain.port.out" />
       <recent name="domain.port" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.MsVeterinarioApplication">
-    <configuration name="ConfigServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Spring Boot.MsTurnoApplication">
+    <configuration name="MsDuenioApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
-      <module name="config-server" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.patitas.config_server.ConfigServerApplication" />
+      <module name="ms-duenio" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.patitas.MsDuenioApplication" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="com.patitas.config_server.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="EurekaServerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
-      <module name="eureka-server" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.patitas.eureka_server.EurekaServerApplication" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.patitas.eureka_server.*" />
+          <option name="PATTERN" value="com.patitas.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -196,6 +138,20 @@
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
       <module name="ms-gateway" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.patitas.MsGatewayApplication" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.patitas.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MsMascotaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
+      <module name="ms-mascota" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.patitas.MsMascotaApplication" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="com.patitas.*" />
@@ -236,11 +192,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Spring Boot.MsVeterinarioApplication" />
-        <item itemvalue="Spring Boot.MsGatewayApplication" />
-        <item itemvalue="Spring Boot.ConfigServerApplication" />
         <item itemvalue="Spring Boot.MsTurnoApplication" />
-        <item itemvalue="Spring Boot.EurekaServerApplication" />
+        <item itemvalue="Spring Boot.MsMascotaApplication" />
+        <item itemvalue="Spring Boot.MsVeterinarioApplication" />
+        <item itemvalue="Spring Boot.MsDuenioApplication" />
+        <item itemvalue="Spring Boot.MsGatewayApplication" />
       </list>
     </recent_temporary>
   </component>
