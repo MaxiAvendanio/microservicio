@@ -1,4 +1,4 @@
-package com.patitas;
+package com.patitas.ms_auth;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

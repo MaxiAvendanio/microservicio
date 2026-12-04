@@ -8,11 +8,102 @@ const API = {
     duenios: '/api/duenio',
     mascotas: '/api/mascotas',
     veterinarios: '/api/veterinarios',
-    turnos: '/api/turnos'
+    turnos: '/api/turnos',
+    login: '/auth/login',
+    registro: '/auth/register'
 };
+
+// ---------- Sesion (token JWT) ----------
+// ms-auth devuelve el token en el login; lo guardamos en el navegador y lo
+// mandamos en cada pedido. El Gateway lo valida con la misma clave secreta.
+const CLAVE_TOKEN = 'patitas.token';
+
+function obtenerToken() {
+    try { return localStorage.getItem(CLAVE_TOKEN); } catch (e) { return null; }
+}
+
+function guardarToken(token) {
+    try { localStorage.setItem(CLAVE_TOKEN, token); } catch (e) { /* sin almacenamiento */ }
+}
+
+function borrarToken() {
+    try { localStorage.removeItem(CLAVE_TOKEN); } catch (e) { /* sin almacenamiento */ }
+}
+
+// Lee el payload del JWT (usuario, rol y vencimiento). Solo para mostrarlo:
+// la validacion real de la firma la hace el Gateway.
+function datosDelToken(token = obtenerToken()) {
+    if (!token) return null;
+    try {
+        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const json = decodeURIComponent(atob(payload).split('')
+            .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(json);
+    } catch (e) {
+        return null;
+    }
+}
+
+function sesionVigente() {
+    const datos = datosDelToken();
+    return !!datos && (!datos.exp || datos.exp * 1000 > Date.now());
+}
+
+function irAlLogin(motivo) {
+    const volver = encodeURIComponent(location.pathname.replace(/^\//, '') + location.search);
+    location.href = `login.html?volver=${volver}${motivo ? '&motivo=' + motivo : ''}`;
+}
+
+function cerrarSesion() {
+    borrarToken();
+    location.href = 'login.html?motivo=salida';
+}
+
+// ---------- Permisos por rol ----------
+// Que secciones ve cada rol. OJO: esto solo oculta cosas en la pantalla;
+// la seguridad de verdad la tiene que poner el Gateway (403 si el rol no alcanza).
+const SECCIONES_POR_ROL = {
+    ADMIN:       ['inicio', 'duenios', 'mascotas', 'veterinarios', 'turnos'],
+    VETERINARIO: ['inicio', 'mascotas', 'turnos'],
+    CLIENTE:     ['inicio', 'mascotas', 'turnos']
+};
+
+function rolActual() {
+    const datos = datosDelToken();
+    return datos && datos.rol ? String(datos.rol).toUpperCase() : '';
+}
+
+function esAdmin() { return rolActual() === 'ADMIN'; }
+
+function puedeVer(seccion) {
+    return (SECCIONES_POR_ROL[rolActual()] || ['inicio']).includes(seccion);
+}
+
+// Oculta los elementos marcados con data-roles="ADMIN VETERINARIO" si el rol no esta en la lista
+function aplicarPermisos(raiz = document) {
+    const rol = rolActual();
+    raiz.querySelectorAll('[data-roles]').forEach(el => {
+        const permitidos = el.dataset.roles.toUpperCase().split(/\s+/);
+        if (!permitidos.includes(rol)) el.remove();
+    });
+}
 
 // ---------- Navbar y footer comunes ----------
 function renderLayout(paginaActiva) {
+    // Sin token vigente no se puede usar ninguna pagina: al login
+    if (!sesionVigente()) {
+        borrarToken();
+        irAlLogin(obtenerToken() ? 'expirada' : '');
+        return;
+    }
+    const usuario = datosDelToken();
+
+    // Si entra por URL a una seccion que su rol no ve (ej: duenios.html), lo mandamos al inicio
+    if (!puedeVer(paginaActiva)) {
+        location.replace('index.html');
+        return;
+    }
+
     const links = [
         { id: 'inicio', href: 'index.html', icono: 'bi-house', texto: 'Inicio' },
         { id: 'duenios', href: 'duenios.html', icono: 'bi-people', texto: 'Dueños' },
@@ -20,7 +111,7 @@ function renderLayout(paginaActiva) {
         { id: 'veterinarios', href: 'veterinarios.html', icono: 'bi-person-badge', texto: 'Veterinarios' },
         { id: 'turnos', href: 'turnos.html', icono: 'bi-calendar-check', texto: 'Turnos' }
     ];
-    const items = links.map(l => `
+    const items = links.filter(l => puedeVer(l.id)).map(l => `
         <li class="nav-item">
             <a class="nav-link ${l.id === paginaActiva ? 'active' : ''}" href="${l.href}">
                 <i class="bi ${l.icono} me-1"></i>${l.texto}
@@ -37,9 +128,20 @@ function renderLayout(paginaActiva) {
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">${items}</ul>
+                    <div class="d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+                        <span class="navbar-text text-white small">
+                            <i class="bi bi-person-circle me-1"></i>${escapar(usuario.sub)}
+                            ${usuario.rol ? `<span class="badge text-bg-light ms-1">${escapar(usuario.rol)}</span>` : ''}
+                        </span>
+                        <button class="btn btn-sm btn-outline-light" type="button" onclick="cerrarSesion()">
+                            <i class="bi bi-box-arrow-right me-1"></i>Salir
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>`;
+
+    aplicarPermisos();
 
     document.getElementById('footer').innerHTML = `
         <footer class="py-3 mt-4 border-top bg-white text-center text-muted">
@@ -49,7 +151,13 @@ function renderLayout(paginaActiva) {
 
 // ---------- Llamadas HTTP ----------
 async function api(url, opciones = {}) {
-    const config = { headers: { 'Content-Type': 'application/json' }, ...opciones };
+    const headers = { 'Content-Type': 'application/json' };
+    const token = obtenerToken();
+    const esAuth = url.startsWith('/auth/');
+    // Cada pedido a la API lleva el token: "Authorization: Bearer <token>"
+    if (token && !esAuth) headers.Authorization = `Bearer ${token}`;
+
+    const config = { ...opciones, headers };
     if (config.body && typeof config.body !== 'string') {
         config.body = JSON.stringify(config.body);
     }
@@ -59,6 +167,13 @@ async function api(url, opciones = {}) {
         respuesta = await fetch(url, config);
     } catch (e) {
         throw new Error('No se pudo conectar con el servidor. ¿Está levantado el Gateway?');
+    }
+
+    // 401 en la API = token vencido o invalido: volver a iniciar sesion
+    if (respuesta.status === 401 && !esAuth) {
+        borrarToken();
+        irAlLogin('expirada');
+        throw new Error('Tu sesión venció. Volvé a iniciar sesión.');
     }
 
     if (respuesta.status === 204) return null;
@@ -74,14 +189,17 @@ async function api(url, opciones = {}) {
 }
 
 function mensajeDeError(status, datos) {
-    // ErrorResponse de nuestros GlobalExceptionHandler: { mensaje, status, ... }
+    // ErrorResponse de nuestros GlobalExceptionHandler y del fallback: { mensaje, ... }
+    if (datos && typeof datos === 'object' && datos.mensaje) return datos.mensaje;
+    if (status === 503 || status === 502 || status === 504) {
+        return 'El servicio no está disponible en este momento. Intentá de nuevo en unos minutos.';
+    }
+    if (status === 404) return 'No se encontró el recurso solicitado.';
+    if (status === 401) return 'Usuario o contraseña incorrectos.';
     if (datos && typeof datos === 'object') {
-        if (datos.mensaje) return datos.mensaje;
         if (datos.message) return datos.message;
         if (datos.error) return `${status} - ${datos.error}`;
     }
-    if (status === 503) return 'El servicio no está disponible en este momento. Intentá de nuevo en unos minutos.';
-    if (status === 404) return 'No se encontró el recurso solicitado.';
     return `Error ${status} al comunicarse con el servidor.`;
 }
 
